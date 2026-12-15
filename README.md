@@ -60,3 +60,18 @@ Or let firebase-tools start and stop the emulator (needs Java), as CI does:
 ```shell
 FIRESTORE_PROJECT_ID=demo-test npx firebase-tools emulators:exec --only firestore --project demo-test "npm test"
 ```
+
+## Releasing
+
+Publishing runs in GitHub Actions (`.github/workflows/publish.yml`) with
+npm trusted publishing, so no npm token is stored anywhere.
+
+```shell
+npm version minor   # or patch / major; commits and tags vX.Y.Z
+git push --follow-tags
+```
+
+Pushing the `v*` tag runs the tests against the emulator and publishes.
+The workflow can also be started by hand from the Actions tab ("Run
+workflow" on main); it publishes the version in `package.json` if that
+version is not on npm yet.
