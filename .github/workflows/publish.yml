@@ -4,7 +4,7 @@ name: Publish to npm
 # Release flow: bump the version with `npm version <patch|minor|major>`,
 # then `git push --follow-tags`. The v* tag push runs this workflow.
 # "Run workflow" in the Actions tab publishes the current package.json
-# version from master, e.g. for a version that was tagged before this
+# version from main, e.g. for a version that was tagged before this
 # workflow existed.
 on:
   push:
@@ -42,8 +42,8 @@ jobs:
               echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
               exit 1
             fi
-          elif [ "$GITHUB_REF_NAME" != master ]; then
-            echo "::error::Manual publishes only run from master (got $GITHUB_REF_NAME)"
+          elif [ "$GITHUB_REF_NAME" != main ]; then
+            echo "::error::Manual publishes only run from main (got $GITHUB_REF_NAME)"
             exit 1
           fi
           if npm view "@tridnguyen/firestore@$version" version >/dev/null 2>&1; then

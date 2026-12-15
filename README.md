@@ -73,5 +73,5 @@ git push --follow-tags
 
 Pushing the `v*` tag runs the tests against the emulator and publishes.
 The workflow can also be started by hand from the Actions tab ("Run
-workflow" on master); it publishes the version in `package.json` if that
+workflow" on main); it publishes the version in `package.json` if that
 version is not on npm yet.
