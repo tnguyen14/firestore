@@ -3,12 +3,15 @@
   "version": "3.0.0",
   "description": "Simple wrapper around firestore node package",
   "main": "index.js",
+  "files": [
+    "index.js"
+  ],
   "scripts": {
     "test": "node --test"
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/tnguyen14/firestore.git"
+    "url": "git+https://github.com/tnguyen14/firestore.git"
   },
   "keywords": [
     "firestore"
