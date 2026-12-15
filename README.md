@@ -2,9 +2,15 @@
 
 > Simple wrapper around @google-cloud/firestore package
 
-Requires Node 22+ (v3 uses `@google-cloud/firestore` 9). The export is a
-regular `Firestore` instance, so newer APIs such as aggregation counts work
-directly:
+Requires Node 22+.
+
+## Count queries (new in v3)
+
+v3 upgrades the underlying `@google-cloud/firestore` from 5 to 9. Count
+aggregation queries (`count()`) were added in `@google-cloud/firestore`
+[6.4.0](https://github.com/googleapis/nodejs-firestore/blob/main/CHANGELOG.md#640-2022-10-07),
+so they were not available with v2 of this package. The export is a regular
+`Firestore` instance, so they work directly:
 
 ```js
 const firestore = require('@tridnguyen/firestore');
