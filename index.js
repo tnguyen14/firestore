@@ -3,10 +3,6 @@ const firestore = new Firestore({
   projectId: process.env.FIRESTORE_PROJECT_ID
 });
 
-firestore.settings({
-  timestampsInSnapshots: true
-});
-
 module.exports = firestore;
 
 const FIRESTORE_BATCH_SIZE = 500;

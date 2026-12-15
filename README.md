@@ -2,6 +2,22 @@
 
 > Simple wrapper around @google-cloud/firestore package
 
+Requires Node 22+.
+
+## Count queries (new in v3)
+
+v3 upgrades the underlying `@google-cloud/firestore` from 5 to 9. Count
+aggregation queries (`count()`) were added in `@google-cloud/firestore`
+[6.4.0](https://github.com/googleapis/nodejs-firestore/blob/main/CHANGELOG.md#640-2022-10-07),
+so they were not available with v2 of this package. The export is a regular
+`Firestore` instance, so they work directly:
+
+```js
+const firestore = require('@tridnguyen/firestore');
+const snapshot = await firestore.collection('docs').count().get();
+snapshot.data().count;
+```
+
 ## Environment variables
 
 This package assumes the following environment variables to always be set:
@@ -29,4 +45,12 @@ firestore.deleteCollection('docs/my-doc/sub-collection')
   .then(() => {
     return myDocRef.delete();
   });
+```
+
+## Tests
+
+Tests write to Firestore, so they only run against the emulator:
+
+```shell
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 FIRESTORE_PROJECT_ID=demo-test npm test
 ```

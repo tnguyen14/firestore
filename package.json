@@ -1,10 +1,10 @@
 {
   "name": "@tridnguyen/firestore",
-  "version": "2.1.1",
+  "version": "3.0.0",
   "description": "Simple wrapper around firestore node package",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -20,6 +20,9 @@
   },
   "homepage": "https://github.com/tnguyen14/firestore#readme",
   "dependencies": {
-    "@google-cloud/firestore": "^5.0.2"
+    "@google-cloud/firestore": "^9.4.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
