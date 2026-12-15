@@ -54,3 +54,9 @@ Tests write to Firestore, so they only run against the emulator:
 ```shell
 FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 FIRESTORE_PROJECT_ID=demo-test npm test
 ```
+
+Or let firebase-tools start and stop the emulator (needs Java), as CI does:
+
+```shell
+FIRESTORE_PROJECT_ID=demo-test npx firebase-tools emulators:exec --only firestore --project demo-test "npm test"
+```
